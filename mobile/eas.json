@@ -10,7 +10,7 @@
       "ios": { "simulator": false },
       "env": {
         "APP_NAME": "SecureConnect",
-        "EXPO_PUBLIC_API_URL": "https://securechat-api.onrender.com"
+        "EXPO_PUBLIC_API_URL": "https://securechat-api-fth0.onrender.com"
       }
     },
     "production": {
@@ -18,7 +18,7 @@
       "android": { "buildType": "apk" },
       "env": {
         "APP_NAME": "SecureConnect",
-        "EXPO_PUBLIC_API_URL": "https://securechat-api.onrender.com"
+        "EXPO_PUBLIC_API_URL": "https://securechat-api-fth0.onrender.com"
       }
     }
   }
