@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin</title>
+  <link rel="stylesheet" href="/admin/styles.css" />
+</head>
+<body>
+  <!-- Login -->
+  <section id="login-view" class="center">
+    <form id="login-form" class="card login">
+      <h1 id="login-title">Admin</h1>
+      <p class="muted">Enter the administrator PIN</p>
+      <input id="login-pin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN" required />
+      <button type="submit" class="primary">Sign in</button>
+      <p id="login-error" class="error"></p>
+    </form>
+  </section>
+
+  <!-- App -->
+  <section id="app-view" hidden>
+    <header class="topbar">
+      <strong id="app-name">Admin</strong>
+      <nav>
+        <button data-tab="users" class="tab active">Users</button>
+        <button data-tab="orgs" class="tab">Organisations</button>
+        <button data-tab="groups" class="tab">Groups</button>
+        <button data-tab="audit" class="tab">Activity</button>
+      </nav>
+      <button id="logout" class="ghost">Sign out</button>
+    </header>
+
+    <main>
+      <div id="stats" class="stats"></div>
+
+      <div id="tab-users" class="panel">
+        <div class="panel-head">
+          <h2>Users</h2>
+          <button id="add-user" class="primary">+ Add user</button>
+        </div>
+        <table>
+          <thead><tr><th></th><th>Name</th><th>Phone</th><th>Designation</th><th>Organisations</th><th>Status</th><th></th></tr></thead>
+          <tbody id="users-body"></tbody>
+        </table>
+      </div>
+
+      <div id="tab-orgs" class="panel" hidden>
+        <div class="panel-head">
+          <h2>Organisations</h2>
+          <form id="org-form" class="inline">
+            <input id="org-name" placeholder="New organisation name" required maxlength="100" />
+            <button class="primary">Add</button>
+          </form>
+        </div>
+        <table>
+          <thead><tr><th>Name</th><th>Members</th><th>Status</th><th></th></tr></thead>
+          <tbody id="orgs-body"></tbody>
+        </table>
+      </div>
+
+      <div id="tab-groups" class="panel" hidden>
+        <div class="panel-head"><h2>Groups</h2><span class="muted">Message content is never visible here.</span></div>
+        <div id="groups-list"></div>
+      </div>
+
+      <div id="tab-audit" class="panel" hidden>
+        <div class="panel-head"><h2>Activity</h2><span class="muted">Security events only — last 200</span></div>
+        <table>
+          <thead><tr><th>Time</th><th>Actor</th><th>Event</th></tr></thead>
+          <tbody id="audit-body"></tbody>
+        </table>
+      </div>
+    </main>
+  </section>
+
+  <!-- User editor -->
+  <dialog id="user-dialog">
+    <form id="user-form" method="dialog" class="form">
+      <h2 id="user-dialog-title">Add user</h2>
+      <label>Full name <input name="fullName" required maxlength="100" /></label>
+      <label>Mobile number <input name="phone" required placeholder="+919876543210" /></label>
+      <label>Designation <input name="designation" maxlength="100" /></label>
+      <label>Status
+        <select name="status"><option value="active">Active</option><option value="disabled">Disabled</option></select>
+      </label>
+      <fieldset><legend>Organisations</legend><div id="user-orgs" class="checks"></div></fieldset>
+      <label>Profile picture (optional) <input name="avatar" type="file" accept="image/*" /></label>
+      <p id="user-error" class="error"></p>
+      <div class="row end">
+        <button type="button" class="ghost" data-close>Cancel</button>
+        <button type="submit" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- One-time PIN display -->
+  <dialog id="pin-dialog">
+    <div class="form">
+      <h2>Temporary PIN</h2>
+      <p id="pin-for" class="muted"></p>
+      <div id="pin-value" class="pin"></div>
+      <p class="muted">Share this privately with the user. It is shown only once and must be changed on first login.</p>
+      <div class="row end"><button class="primary" data-close>Done</button></div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/admin/app.js"></script>
+</body>
+</html>
