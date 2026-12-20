@@ -1,0 +1,9 @@
+{
+  "_comment": "Preset app disguises built into the app. Add or change entries, then rebuild. icon = 1024x1024 opaque PNG (iOS), foreground = 1024x1024 transparent PNG with the artwork inside the middle 66% (Android), background = Android icon background colour. The PNGs are drawn by scripts/make-icons.py.",
+  "presets": [
+    { "id": "calculator", "label": "Calculator", "icon": "./assets/disguises/calculator.png", "foreground": "./assets/disguises/calculator-fg.png", "background": "#2F3542" },
+    { "id": "notes", "label": "Notes", "icon": "./assets/disguises/notes.png", "foreground": "./assets/disguises/notes-fg.png", "background": "#F4C542" },
+    { "id": "weather", "label": "Weather", "icon": "./assets/disguises/weather.png", "foreground": "./assets/disguises/weather-fg.png", "background": "#3D8BEA" },
+    { "id": "clock", "label": "Clock", "icon": "./assets/disguises/clock.png", "foreground": "./assets/disguises/clock-fg.png", "background": "#1E2129" }
+  ]
+}

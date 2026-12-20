@@ -1,0 +1,26 @@
+# Production-style stack: Postgres + API. Put Caddy/nginx with HTTPS in front of port 4000.
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: securechat
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+      POSTGRES_DB: securechat
+    volumes:
+      - db:/var/lib/postgresql/data
+  api:
+    build: ./server
+    restart: unless-stopped
+    depends_on: [db]
+    env_file: ./server/.env
+    environment:
+      DATABASE_URL: postgres://securechat:${DB_PASSWORD}@db:5432/securechat
+      MEDIA_DIR: /data/media
+    ports:
+      - "127.0.0.1:4000:4000"
+    volumes:
+      - media:/data/media
+volumes:
+  db:
+  media:

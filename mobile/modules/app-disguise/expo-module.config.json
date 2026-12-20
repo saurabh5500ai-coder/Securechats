@@ -1,0 +1,5 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": { "modules": ["AppDisguiseModule"] },
+  "android": { "modules": ["expo.modules.appdisguise.AppDisguiseModule"] }
+}

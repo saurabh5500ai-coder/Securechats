@@ -1,0 +1,8 @@
+{
+  "name": "app-disguise",
+  "version": "1.0.0",
+  "description": "Switch the app's launcher icon/name between built-in presets, and pin custom home-screen shortcuts (Android).",
+  "main": "index.ts",
+  "license": "UNLICENSED",
+  "private": true
+}

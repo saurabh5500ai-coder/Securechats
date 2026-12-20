@@ -1,0 +1,25 @@
+{
+  "cli": {
+    "version": ">= 16.0.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "preview": {
+      "distribution": "internal",
+      "android": { "buildType": "apk" },
+      "ios": { "simulator": false },
+      "env": {
+        "APP_NAME": "SecureConnect",
+        "EXPO_PUBLIC_API_URL": "https://securechat-api.onrender.com"
+      }
+    },
+    "production": {
+      "distribution": "internal",
+      "android": { "buildType": "apk" },
+      "env": {
+        "APP_NAME": "SecureConnect",
+        "EXPO_PUBLIC_API_URL": "https://securechat-api.onrender.com"
+      }
+    }
+  }
+}

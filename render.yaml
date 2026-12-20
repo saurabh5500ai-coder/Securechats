@@ -1,0 +1,29 @@
+# Render Blueprint: Dashboard → New → Blueprint → pick this repository.
+# Free web service + an external free Postgres (Neon), because Render's own free
+# Postgres is deleted after 30 days and its free web services have no persistent disk.
+services:
+  - type: web
+    name: securechat-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./server/Dockerfile
+    dockerContext: ./server
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL          # Neon connection string (…?sslmode=require)
+        sync: false
+      - key: ADMIN_PIN             # admin portal PIN or passphrase
+        sync: false
+      - key: EMERGENCY_PIN         # e.g. 55000
+        sync: false
+      - key: MEDIA_SIGNING_SECRET
+        generateValue: true
+      - key: STORAGE_DRIVER
+        value: postgres
+      - key: MAX_UPLOAD_MB
+        value: "20"
+      - key: TRUST_PROXY
+        value: "true"
+      - key: APP_NAME
+        value: SecureConnect
